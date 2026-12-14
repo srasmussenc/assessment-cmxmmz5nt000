@@ -34,6 +34,15 @@ CREATE TABLE cuotas (
 
 CREATE INDEX cuotas_vencimiento ON cuotas (vencimiento);
 
+-- Cada envío de recordatorio. Una cuota recibe como máximo uno por día.
+CREATE TABLE recordatorios_enviados (
+    id          INTEGER PRIMARY KEY,
+    cuota_id    INTEGER NOT NULL REFERENCES cuotas (id),
+    tipo        TEXT NOT NULL CHECK (tipo IN ('por_vencer', 'vencida')),
+    fecha_envio DATE NOT NULL,
+    UNIQUE (cuota_id, fecha_envio)
+);
+
 CREATE TABLE alertas_operaciones (
     id        INTEGER PRIMARY KEY,
     cuota_id  INTEGER NOT NULL REFERENCES cuotas (id),
